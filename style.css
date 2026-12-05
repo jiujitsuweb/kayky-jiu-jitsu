@@ -1062,7 +1062,7 @@ button {
     }
 
 
-    /* NÚMEROS */
+    /* NÚMERO */
 
     .stats-grid {
         grid-template-columns: 1fr 1fr;
@@ -1143,4 +1143,106 @@ button {
 
     .gallery-grid {
         grid-template-columns: 1fr 1fr;
-        grid-template-rows: 
+        grid-template-rows: 230px 180px 180px;
+        gap: 10px;
+    }
+
+    .gallery-large {
+        grid-column: span 2;
+        grid-row: span 1;
+    }
+
+    .gallery-wide {
+        grid-column: span 2;
+    }
+
+    .gallery-item span {
+        left: 12px;
+        bottom: 12px;
+        font-size: 9px;
+    }
+
+
+    /* PERFIL */
+
+    .profile-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .profile-text {
+        padding-left: 20px;
+    }
+
+
+    /* KAYVISION */
+
+    .kayvision-content {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .kayvision-main {
+        padding: 30px 22px;
+    }
+
+    .kayvision-side {
+        min-height: 300px;
+    }
+
+    .vision-number {
+        font-size: 110px;
+    }
+
+
+    /* FUTURO */
+
+    .future-section h2 {
+        font-size: 75px;
+    }
+
+
+    /* CONTATO */
+
+    .contact-links {
+        flex-direction: column;
+    }
+
+    .contact-button {
+        width: 100%;
+    }
+
+
+    /* RODAPÉ */
+
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+}
+
+
+/* ========================================
+   CELULARES PEQUENOS
+======================================== */
+
+@media (max-width: 380px) {
+
+    .hero h1 {
+        font-size: 75px;
+    }
+
+    .section-heading h2 {
+        font-size: 40px;
+    }
+
+    .medal-count strong {
+        font-size: 32px;
+    }
+
+    .gallery-grid {
+        grid-template-rows: 190px 150px 150px;
+    }
+
+}
