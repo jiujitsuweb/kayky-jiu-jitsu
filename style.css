@@ -1,0 +1,1146 @@
+
+/* ========================================
+   KAYKY LIMA — ATHLETE PORTFOLIO
+   DESIGN PREMIUM AZUL
+======================================== */
+
+
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #071426;
+    color: #ffffff;
+    overflow-x: hidden;
+}
+
+img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font: inherit;
+}
+
+:root {
+    --background: #071426;
+    --background-light: #0b1d34;
+    --background-card: #102641;
+    --blue: #168cff;
+    --blue-light: #45b0ff;
+    --blue-dark: #0755a5;
+    --white: #ffffff;
+    --gray: #a6b5c8;
+    --border: rgba(255, 255, 255, 0.10);
+}
+
+
+/* CONFIGURAÇÕES GERAIS */
+
+.container {
+    width: min(1150px, 90%);
+    margin: 0 auto;
+}
+
+.section {
+    padding: 110px 0;
+}
+
+.section-heading {
+    max-width: 700px;
+    margin-bottom: 55px;
+}
+
+.section-tag {
+    display: inline-block;
+    color: var(--blue-light);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.section-heading h2,
+.profile-title h2,
+.future-section h2,
+.contact-section h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(42px, 7vw, 76px);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -1px;
+}
+
+.section-heading h2 span,
+.profile-title h2 span,
+.future-section h2 span,
+.contact-section h2 span {
+    color: var(--blue);
+}
+
+.section-heading p {
+    color: var(--gray);
+    font-size: 15px;
+    line-height: 1.8;
+    margin-top: 20px;
+}
+
+.small-label {
+    display: block;
+    color: var(--blue-light);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+
+/* ========================================
+   MENU FIXO
+======================================== */
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(5, 17, 32, 0.88);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+    min-height: 76px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--blue);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: #d4deeb;
+    font-size: 12px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--blue-light);
+}
+
+.nav-links .nav-contact {
+    padding: 12px 20px;
+    color: white;
+    background: var(--blue-dark);
+    border: 1px solid var(--blue);
+    border-radius: 4px;
+}
+
+.nav-links .nav-contact:hover {
+    background: var(--blue);
+}
+
+.menu-toggle {
+    display: none;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--border);
+    background: transparent;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    margin: 5px auto;
+    background: white;
+    transition: 0.3s;
+}
+
+
+/* ========================================
+   INÍCIO / HERO
+======================================== */
+
+.hero {
+    position: relative;
+    min-height: 760px;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 75% 40%, rgba(0, 106, 220, 0.25), transparent 35%),
+        linear-gradient(120deg, #061020 0%, #0a2341 55%, #071426 100%);
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    right: -100px;
+    bottom: -250px;
+    width: 600px;
+    height: 600px;
+    border: 1px solid rgba(22, 140, 255, 0.16);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 60px rgba(22, 140, 255, 0.025),
+        0 0 0 120px rgba(22, 140, 255, 0.02);
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(4, 14, 27, 0.55),
+        rgba(4, 14, 27, 0.05)
+    );
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding-top: 100px;
+}
+
+.hero-label {
+    color: var(--blue-light);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(85px, 15vw, 165px);
+    font-weight: 900;
+    line-height: 0.76;
+    letter-spacing: -5px;
+}
+
+.hero h1 span {
+    color: var(--blue);
+}
+
+.hero-description {
+    max-width: 450px;
+    margin-top: 35px;
+    font-size: clamp(19px, 3vw, 26px);
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.hero-location {
+    margin-top: 18px;
+    color: var(--gray);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 38px;
+}
+
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 50px;
+    padding: 0 25px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.btn-primary {
+    background: var(--blue);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #0068d5;
+    transform: translateY(-3px);
+}
+
+.btn-outline {
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    color: white;
+}
+
+.btn-outline:hover {
+    border-color: var(--blue);
+    background: rgba(22, 140, 255, 0.12);
+}
+
+.hero-number {
+    display: flex;
+    gap: 25px;
+    margin-top: 85px;
+    color: #8295ac;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+
+/* ========================================
+   NÚMEROS DA CARREIRA
+======================================== */
+
+.career-stats {
+    position: relative;
+    z-index: 3;
+    background: #0c2038;
+    border-top: 1px solid rgba(22, 140, 255, 0.3);
+    border-bottom: 1px solid var(--border);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.stat-item {
+    min-height: 145px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-right: 1px solid var(--border);
+}
+
+.stat-item:last-child {
+    border-right: none;
+}
+
+.stat-item strong {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 54px;
+    font-weight: 900;
+    color: var(--blue-light);
+    line-height: 1;
+}
+
+.stat-item span {
+    margin-top: 10px;
+    color: var(--gray);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+
+/* ========================================
+   MINHA HISTÓRIA
+======================================== */
+
+.about-section {
+    background: var(--background);
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 65px;
+}
+
+.about-image {
+    position: relative;
+    height: 520px;
+    overflow: hidden;
+    background: var(--background-card);
+}
+
+.about-image::after,
+.gallery-item::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent 55%, rgba(0, 0, 0, 0.75));
+    pointer-events: none;
+}
+
+.about-image img {
+    transition: 0.7s;
+}
+
+.about-image:hover img {
+    transform: scale(1.05);
+}
+
+.image-caption {
+    position: absolute;
+    z-index: 2;
+    left: 25px;
+    bottom: 25px;
+    color: white;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.about-text h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(38px, 5vw, 55px);
+    line-height: 0.95;
+    margin-bottom: 25px;
+}
+
+.about-text p,
+.profile-text p,
+.kayvision-main p {
+    color: var(--gray);
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 17px;
+}
+
+.text-link {
+    display: inline-block;
+    margin-top: 15px;
+    color: var(--blue-light);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.text-link:hover {
+    color: white;
+    transform: translateX(5px);
+}
+
+
+/* ========================================
+   CONQUISTAS
+======================================== */
+
+.achievements-section {
+    background: #091a2e;
+}
+
+.achievement-highlight {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #102641;
+    border: 1px solid var(--border);
+}
+
+.achievement-image {
+    min-height: 420px;
+    overflow: hidden;
+}
+
+.achievement-image img {
+    transition: 0.6s;
+}
+
+.achievement-image:hover img {
+    transform: scale(1.04);
+}
+
+.achievement-content {
+    padding: 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.achievement-content h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(38px, 5vw, 55px);
+    line-height: 0.95;
+    margin-bottom: 20px;
+}
+
+.achievement-content p {
+    color: var(--gray);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.medal-count {
+    display: flex;
+    gap: 35px;
+    margin-top: 35px;
+}
+
+.medal-count div {
+    display: flex;
+    flex-direction: column;
+}
+
+.medal-count strong {
+    color: var(--blue-light);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 38px;
+    line-height: 1;
+}
+
+.medal-count span {
+    color: var(--gray);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-top: 7px;
+}
+
+.achievement-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.achievement-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    min-height: 105px;
+    padding: 22px;
+    background: #102641;
+    border: 1px solid var(--border);
+    transition: 0.3s;
+}
+
+.achievement-card:hover {
+    border-color: var(--blue);
+    transform: translateY(-4px);
+}
+
+.achievement-icon {
+    color: var(--blue-light);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 30px;
+    font-weight: 900;
+}
+
+.achievement-card h3 {
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 7px;
+}
+
+.achievement-card p {
+    color: var(--gray);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.podium-photo {
+    position: relative;
+    height: 430px;
+    margin-top: 30px;
+    overflow: hidden;
+}
+
+.podium-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+}
+
+.podium-photo img {
+    transition: 0.6s;
+}
+
+.podium-photo:hover img {
+    transform: scale(1.04);
+}
+
+.podium-photo span {
+    position: absolute;
+    z-index: 2;
+    bottom: 30px;
+    left: 30px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 30px;
+    font-weight: 900;
+}
+
+
+/* ========================================
+   ESTILO DE LUTA
+======================================== */
+
+.fighting-section {
+    background:
+        radial-gradient(circle at 50% 100%, rgba(22, 140, 255, 0.12), transparent 50%),
+        var(--background);
+}
+
+.fighting-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.fighting-card {
+    min-height: 260px;
+    padding: 35px;
+    background: #102641;
+    border: 1px solid var(--border);
+    transition: 0.3s;
+}
+
+.fighting-card:hover {
+    border-color: var(--blue);
+    transform: translateY(-7px);
+    background: #123052;
+}
+
+.fighting-card > span {
+    color: var(--blue-light);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 25px;
+    font-weight: 900;
+}
+
+.fighting-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 36px;
+    margin: 25px 0 12px;
+}
+
+.fighting-card p {
+    color: var(--gray);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+
+/* ========================================
+   GALERIA
+======================================== */
+
+.gallery-section {
+    background: #091a2e;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr;
+    grid-template-rows: 250px 250px;
+    gap: 15px;
+}
+
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    background: var(--background-card);
+}
+
+.gallery-item img {
+    transition: 0.6s;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.08);
+}
+
+.gallery-item span {
+    position: absolute;
+    z-index: 2;
+    bottom: 20px;
+    left: 20px;
+    color: white;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.gallery-large {
+    grid-row: span 2;
+}
+
+.gallery-wide {
+    grid-column: span 2;
+}
+
+
+/* ========================================
+   QUEM É KAYKY
+======================================== */
+
+.profile-section {
+    background:
+        linear-gradient(110deg, #0b2340, #071426);
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.profile-title h2 {
+    font-size: clamp(65px, 10vw, 110px);
+}
+
+.profile-text {
+    padding-left: 35px;
+    border-left: 2px solid var(--blue);
+}
+
+
+/* ========================================
+   KAYVISION
+======================================== */
+
+.kayvision-section {
+    background: var(--background);
+}
+
+.kayvision-content {
+    display: grid;
+    grid-template-columns: 1.4fr 0.6fr;
+    gap: 40px;
+    align-items: stretch;
+}
+
+.kayvision-main {
+    padding: 45px;
+    background: #102641;
+    border: 1px solid var(--border);
+}
+
+.kayvision-main h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(40px, 6vw, 65px);
+    line-height: 0.95;
+    margin-bottom: 30px;
+}
+
+.kayvision-side {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    padding: 35px;
+    background: linear-gradient(145deg, #0755a5, #0b1d34);
+    border: 1px solid rgba(69, 176, 255, 0.3);
+}
+
+.vision-number {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 150px;
+    font-weight: 900;
+    line-height: 1;
+    color: white;
+    text-shadow: 5px 5px 0 rgba(0, 0, 0, 0.15);
+}
+
+.kayvision-side span {
+    color: #d8eaff;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+
+/* ========================================
+   PRÓXIMO CAPÍTULO
+======================================== */
+
+.future-section {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 80% 50%, rgba(22, 140, 255, 0.18), transparent 40%),
+        #0b2039;
+}
+
+.future-section h2 {
+    font-size: clamp(65px, 11vw, 120px);
+    margin: 15px 0 30px;
+}
+
+.future-section p {
+    max-width: 650px;
+    color: var(--gray);
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 15px;
+}
+
+
+/* ========================================
+   CONTATO
+======================================== */
+
+.contact-section {
+    background:
+        radial-gradient(circle at 50% 0%, rgba(22, 140, 255, 0.16), transparent 45%),
+        var(--background);
+    text-align: center;
+}
+
+.contact-section .section-tag {
+    margin-bottom: 25px;
+}
+
+.contact-section h2 {
+    font-size: clamp(43px, 8vw, 85px);
+}
+
+.contact-section > .container > p {
+    max-width: 620px;
+    margin: 25px auto 40px;
+    color: var(--gray);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.contact-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.contact-button {
+    min-width: 220px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 22px 30px;
+    background: #102641;
+    border: 1px solid var(--border);
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.contact-button:hover {
+    border-color: var(--blue);
+    background: #123052;
+    transform: translateY(-5px);
+}
+
+.contact-button span {
+    color: var(--blue-light);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0;
+}
+
+.contact-location {
+    margin-top: 45px;
+    color: #8295ac;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+
+/* ========================================
+   RODAPÉ
+======================================== */
+
+.footer {
+    padding: 35px 0;
+    background: #040d19;
+    border-top: 1px solid var(--border);
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.footer-content p {
+    color: var(--blue-light);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.footer-content > span {
+    color: #71839a;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+
+/* ========================================
+   RESPONSIVIDADE — TABLETS
+======================================== */
+
+@media (max-width: 900px) {
+
+    .nav-links {
+        gap: 16px;
+    }
+
+    .nav-links a {
+        font-size: 10px;
+    }
+
+    .about-grid {
+        gap: 35px;
+    }
+
+    .achievement-content {
+        padding: 30px;
+    }
+
+    .profile-grid {
+        gap: 40px;
+    }
+
+    .gallery-grid {
+        grid-template-rows: 220px 220px;
+    }
+
+}
+
+
+/* ========================================
+   RESPONSIVIDADE — CELULARES
+======================================== */
+
+@media (max-width: 700px) {
+
+    .section {
+        padding: 80px 0;
+    }
+
+    .container {
+        width: 90%;
+    }
+
+
+    /* MENU MOBILE */
+
+    .navbar {
+        min-height: 68px;
+    }
+
+    .menu-toggle {
+        display: block;
+        position: relative;
+        z-index: 1002;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 68px;
+        left: 0;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 10px 5% 20px;
+        background: #071426;
+        border-bottom: 1px solid var(--border);
+
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: 0.3s;
+    }
+
+    .nav-links.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .nav-links li {
+        width: 100%;
+    }
+
+    .nav-links a {
+        display: block;
+        padding: 16px 10px;
+        font-size: 13px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .nav-links .nav-contact {
+        margin-top: 10px;
+        text-align: center;
+        border: 1px solid var(--blue);
+    }
+
+
+    /* HERO */
+
+    .hero {
+        min-height: 720px;
+        min-height: 100svh;
+    }
+
+    .hero-content {
+        padding-top: 110px;
+    }
+
+    .hero h1 {
+        font-size: clamp(80px, 20vw, 125px);
+        letter-spacing: -3px;
+    }
+
+    .hero-label {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .hero-description {
+        font-size: 19px;
+    }
+
+    .hero-number {
+        margin-top: 60px;
+        gap: 15px;
+        font-size: 8px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .btn {
+        width: 100%;
+        max-width: 300px;
+    }
+
+
+    /* NÚMEROS */
+
+    .stats-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .stat-item {
+        min-height: 120px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .stat-item:nth-child(2) {
+        border-right: none;
+    }
+
+    .stat-item:nth-child(3),
+    .stat-item:nth-child(4) {
+        border-bottom: none;
+    }
+
+    .stat-item strong {
+        font-size: 43px;
+    }
+
+
+    /* HISTÓRIA */
+
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .about-image {
+        height: 380px;
+    }
+
+
+    /* CONQUISTAS */
+
+    .achievement-highlight {
+        grid-template-columns: 1fr;
+    }
+
+    .achievement-image {
+        min-height: 300px;
+        height: 300px;
+    }
+
+    .achievement-content {
+        padding: 30px 22px;
+    }
+
+    .medal-count {
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .achievement-list {
+        grid-template-columns: 1fr;
+    }
+
+    .podium-photo {
+        height: 300px;
+    }
+
+
+    /* ESTILO DE LUTA */
+
+    .fighting-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .fighting-card {
+        min-height: 210px;
+    }
+
+
+    /* GALERIA */
+
+    .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 
